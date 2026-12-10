@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015254-9637-GrossGoedickeBinaryKite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 1$, the binary kite matrix $K_n$ is symmetric and both $K_n$ and $N_n$ have trivial right kernel. Prove that each of $K_n^2-I_n$ and $N_n+J_n$ has trivial right kernel if and only if $n\\not\\equiv 1\\pmod 3$.",
+          "title": "Gross and Goedicke’s binary kite matrix classification",
+          "value": "The classification determines exactly which sizes in the explicit kite family yield a doubly perfect quadratic phase. Theorem 2 then supplies complex Hadamard matrices proportional to two-unitaries from the successful kite sizes."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 1$，二元风筝形矩阵 $K_n$ 对称，且 $K_n$ 与 $N_n$ 均有平凡右核。证明 $K_n^2-I_n$ 与 $N_n+J_n$ 各自有平凡右核的充要条件均为 $n\\not\\equiv 1\\pmod 3$。",
+          "title": "Gross 与 Goedicke 的二元风筝形矩阵分类",
+          "value": "这一分类确定了风筝形矩阵在哪些尺寸给出双重完美二次相位函数。由定理 2，这些尺寸的风筝形矩阵可用于构造与二重酉矩阵成比例的复 Hadamard 矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Gross",
+          "Paulina Goedicke"
+        ],
+        "locator": "arXiv:2504.15401v2, §VI.B, p. 17, first remark after Theorem 5, especially the sentence beginning “As a concrete example, computer experiments indicate”. The target includes the converse recorded in TrureTuring issue #20969.",
+        "path": "README.md",
+        "prior_credit": "Gross and Goedicke derive the kernel criterion in §IV.A around Eq. (21) and the binary block construction in §VI.B. Theorem 5 gives a trace-basis construction for every n > 1. The first remark following it reports the numerical observation for the kite family.",
+        "revision": "36edad760d23bf3ec4721ef8f4be6fdf6d0fe9f4",
+        "sha256": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e"
+      },
+      "state": "preparing",
+      "target_digest": "677e2a1cf15af3fcf98bc316ec1be6e730acbc72884d8ea8f7c9c57b2ff54119"
+    }
+  }
 }
