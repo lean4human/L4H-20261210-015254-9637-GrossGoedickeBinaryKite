@@ -24,6 +24,30 @@
           "value": "这一分类确定了风筝形矩阵在哪些尺寸给出双重完美二次相位函数。由定理 2，这些尺寸的风筝形矩阵可用于构造与二重酉矩阵成比例的复 Hadamard 矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1, K_1 and N_1 are identities, the shifted kite square is zero, and the shifted two-block form is the all-ones matrix. The hypothesis excludes n = 0.",
+        "correspondence": {
+          "conclusion": "The five conjuncts give symmetry, two unconditional trivial right kernels, and two separate equivalences between trivial right kernel and n % 3 ≠ 1.",
+          "correspondence": "SeparatingRight represents trivial right kernel. Matrix multiplication and identity represent K_n squared minus the identity, and Matrix.J represents the binary symplectic shift.",
+          "definitions": "Adding one to each Fin index gives the one-based kite support. The diagonal form uses two equal kite blocks, and the paper and Mathlib symplectic signs agree over the binary field.",
+          "hypotheses": "The proposition quantifies over all n at least one, fixes the coefficients to ZMod 2, and uses Fin n for the coordinates in each block.",
+          "reviewer": "site-review-uz8BYylFDoUM9MiokQyAkhgQuL52Se17KP6wHX5RblY",
+          "scope": "The frozen target covers the binary kite family and its archived converse. The paper’s Theorem 2 gives the Hadamard application and Theorem 5 gives a separate trace-basis construction.",
+          "source_statement": "The frozen README registers the positive-size binary matrix formulation of the kite observation in the first remark after Theorem 5 and the converse fixed in TrureTuring issue #20969."
+        },
+        "dependencies": "The target imports Mathlib for finite binary matrices. The proposed proof imports the fixed TrureTuring module supplying the equivalent result.",
+        "domains": "Positive integer sizes and finite square matrices over the binary field, with column indices Fin n and Fin n ⊕ Fin n.",
+        "evidence": {
+          "audit_sha256": "d9976bff3b0af80dc0ad98ee0303dc46f0275d1561a51b7131f0d1107ff29dfe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f1b8813295c3fc94798652f6a6315bed51929d44641da48238d0d287af5faba"
+        },
+        "nonvacuity": "The size condition includes one, two, and three, covering all residue classes, and the exact residue test takes both truth values.",
+        "preparer": "site-publication-36edad760d23bf3ec4721ef8f4be6fdf6d0fe9f4",
+        "reviewer": "site-review-uz8BYylFDoUM9MiokQyAkhgQuL52Se17KP6wHX5RblY",
+        "source_sha256": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e",
+        "target_digest": "677e2a1cf15af3fcf98bc316ec1be6e730acbc72884d8ea8f7c9c57b2ff54119"
+      },
       "source": {
         "authors": [
           "David Gross",
@@ -35,7 +59,7 @@
         "revision": "36edad760d23bf3ec4721ef8f4be6fdf6d0fe9f4",
         "sha256": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "677e2a1cf15af3fcf98bc316ec1be6e730acbc72884d8ea8f7c9c57b2ff54119"
     }
   }

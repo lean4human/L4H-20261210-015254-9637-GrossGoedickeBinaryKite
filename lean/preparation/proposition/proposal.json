@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every integer $n\\ge 1$, the binary kite matrix $K_n$ is symmetric",
+      "id": "positive-dimensions-and-symmetry",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (GrossGoedickeKite.kite n).IsSymm ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All matrices are over $\\mathbb F_2$. For $1\\le i,j\\le n$, set $(K_n)_{ij}=1$ when $i+j\\le n+1$ and $(K_n)_{ij}=0$ otherwise.",
+      "id": "binary-kite-entries",
+      "lean_fragment": "def GrossGoedickeKite.kite (n : ℕ) : Matrix (Fin n) (Fin n) (ZMod 2) :=\n  fun i j => if i.val + j.val + 2 ≤ n + 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_n$ be the $n\\times n$ identity matrix, $N_n=\\operatorname{diag}(K_n,K_n)$",
+      "id": "identity-and-diagonal-form",
+      "lean_fragment": "def GrossGoedickeKite.quadraticForm (n : ℕ) :\n    Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) (ZMod 2) :=\n  Matrix.fromBlocks (GrossGoedickeKite.kite n) 0 0 (GrossGoedickeKite.kite n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$J_n=\\begin{pmatrix}0&I_n\\\\-I_n&0\\end{pmatrix}$",
+      "id": "symplectic-block",
+      "lean_fragment": "    ((GrossGoedickeKite.quadraticForm n + Matrix.J (Fin n) (ZMod 2)).SeparatingRight ↔\n      n % 3 ≠ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $M$ has trivial right kernel when $Mx=0$ implies $x=0$.",
+      "id": "right-kernel-predicate",
+      "lean_fragment": "    (GrossGoedickeKite.kite n).SeparatingRight ∧\n    (GrossGoedickeKite.quadraticForm n).SeparatingRight ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both $K_n$ and $N_n$ have trivial right kernel.",
+      "id": "unshifted-right-kernels",
+      "lean_fragment": "    (GrossGoedickeKite.kite n).SeparatingRight ∧\n    (GrossGoedickeKite.quadraticForm n).SeparatingRight ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that each of $K_n^2-I_n$ and $N_n+J_n$ has trivial right kernel if and only if $n\\not\\equiv 1\\pmod 3$.",
+      "id": "kite-square-residue",
+      "lean_fragment": "    ((GrossGoedickeKite.kite n * GrossGoedickeKite.kite n - 1).SeparatingRight ↔ n % 3 ≠ 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that each of $K_n^2-I_n$ and $N_n+J_n$ has trivial right kernel if and only if $n\\not\\equiv 1\\pmod 3$.",
+      "id": "shifted-block-residue",
+      "lean_fragment": "    ((GrossGoedickeKite.quadraticForm n + Matrix.J (Fin n) (ZMod 2)).SeparatingRight ↔\n      n % 3 ≠ 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-36edad760d23bf3ec4721ef8f4be6fdf6d0fe9f4",
+  "reading": {
+    "en": {
+      "contribution": "The target establishes symmetry and both unshifted kernel conditions for binary kite matrices at every positive size and classifies each shifted kernel by the residue of n modulo three.",
+      "credit": "Gross and Goedicke provide the kite observation, kernel criterion and Hadamard consequence. TrureTuring issue #20969 records the converse and the fixed TrureTuring theorem result proves the complete matrix proposition.",
+      "motivation": "Gross and Goedicke use the kernels of N and N + J to test whether a quadratic phase is doubly perfect. Their first remark after Theorem 5 reports a numerical pattern for equal kite blocks.",
+      "statement": "Prove that for every integer $n\\ge 1$, the binary kite matrix $K_n$ is symmetric and both $K_n$ and $N_n$ have trivial right kernel. Prove that each of $K_n^2-I_n$ and $N_n+J_n$ has trivial right kernel if and only if $n\\not\\equiv 1\\pmod 3$.",
+      "title": "Gross and Goedicke’s binary kite matrix classification"
+    },
+    "zh": {
+      "contribution": "登记命题覆盖所有正整数尺寸，断言风筝形矩阵对称且两个未移位矩阵均有平凡右核，并对两个移位矩阵分别给出模三充要条件。",
+      "credit": "Gross 与 Goedicke 给出数值观察、二次相位核判据及 Hadamard 推论。TrureTuring 第 20969 号议题固定含逆向的归档目标，固定提交中的 result 证明完整矩阵命题。",
+      "motivation": "Gross 与 Goedicke 通过 N 与 N + J 的核判断二次相位函数是否双重完美，并在定理 5 后第一条评注中报告了相同风筝形分块的数值规律。",
+      "statement": "证明对每个整数 $n\\ge 1$，二元风筝形矩阵 $K_n$ 对称，且 $K_n$ 与 $N_n$ 均有平凡右核。证明 $K_n^2-I_n$ 与 $N_n+J_n$ 各自有平凡右核的充要条件均为 $n\\not\\equiv 1\\pmod 3$。",
+      "title": "Gross 与 Goedicke 的二元风筝形矩阵分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015254-9637-GrossGoedickeBinaryKite",
+  "review_scope": {
+    "boundary_cases": "At n = 1, K_1 and N_1 are identities, the shifted kite square is zero, and the shifted two-block form is the all-ones matrix. The hypothesis excludes n = 0.",
+    "correspondence": {
+      "conclusion": "The five conjuncts give symmetry, two unconditional trivial right kernels, and two separate equivalences between trivial right kernel and n % 3 ≠ 1.",
+      "correspondence": "SeparatingRight represents trivial right kernel. Matrix multiplication and identity represent K_n squared minus the identity, and Matrix.J represents the binary symplectic shift.",
+      "definitions": "Adding one to each Fin index gives the one-based kite support. The diagonal form uses two equal kite blocks, and the paper and Mathlib symplectic signs agree over the binary field.",
+      "hypotheses": "The proposition quantifies over all n at least one, fixes the coefficients to ZMod 2, and uses Fin n for the coordinates in each block.",
+      "reviewer": "site-review-uz8BYylFDoUM9MiokQyAkhgQuL52Se17KP6wHX5RblY",
+      "scope": "The frozen target covers the binary kite family and its archived converse. The paper’s Theorem 2 gives the Hadamard application and Theorem 5 gives a separate trace-basis construction.",
+      "source_statement": "The frozen README registers the positive-size binary matrix formulation of the kite observation in the first remark after Theorem 5 and the converse fixed in TrureTuring issue #20969."
+    },
+    "dependencies": "The target imports Mathlib for finite binary matrices. The proposed proof imports the fixed TrureTuring module supplying the equivalent result.",
+    "domains": "Positive integer sizes and finite square matrices over the binary field, with column indices Fin n and Fin n ⊕ Fin n.",
+    "nonvacuity": "The size condition includes one, two, and three, covering all residue classes, and the exact residue test takes both truth values.",
+    "preparer": "site-publication-36edad760d23bf3ec4721ef8f4be6fdf6d0fe9f4",
+    "reviewer": "site-review-uz8BYylFDoUM9MiokQyAkhgQuL52Se17KP6wHX5RblY",
+    "source_sha256": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e",
+    "target_digest": "677e2a1cf15af3fcf98bc316ec1be6e730acbc72884d8ea8f7c9c57b2ff54119"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Gross",
+      "Paulina Goedicke"
+    ],
+    "locator": "arXiv:2504.15401v2, §VI.B, p. 17, first remark after Theorem 5, especially the sentence beginning “As a concrete example, computer experiments indicate”. The target includes the converse recorded in TrureTuring issue #20969.",
+    "path": "README.md",
+    "prior_credit": "Gross and Goedicke derive the kernel criterion in §IV.A around Eq. (21) and the binary block construction in §VI.B. Theorem 5 gives a trace-basis construction for every n > 1. The first remark following it reports the numerical observation for the kite family.",
+    "revision": "36edad760d23bf3ec4721ef8f4be6fdf6d0fe9f4",
+    "sha256": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e"
+  },
+  "source_digest": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e",
+  "sources": {
+    "README.md": {
+      "sha256": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef GrossGoedickeKite.kite (n : ℕ) : Matrix (Fin n) (Fin n) (ZMod 2) :=\n  fun i j => if i.val + j.val + 2 ≤ n + 1 then 1 else 0\n\ndef GrossGoedickeKite.quadraticForm (n : ℕ) :\n    Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) (ZMod 2) :=\n  Matrix.fromBlocks (GrossGoedickeKite.kite n) 0 0 (GrossGoedickeKite.kite n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (GrossGoedickeKite.kite n).IsSymm ∧\n    (GrossGoedickeKite.kite n).SeparatingRight ∧\n    (GrossGoedickeKite.quadraticForm n).SeparatingRight ∧\n    ((GrossGoedickeKite.kite n * GrossGoedickeKite.kite n - 1).SeparatingRight ↔ n % 3 ≠ 1) ∧\n    ((GrossGoedickeKite.quadraticForm n + Matrix.J (Fin n) (ZMod 2)).SeparatingRight ↔\n      n % 3 ≠ 1)\n",
+    "state": "preparing",
+    "target_digest": "677e2a1cf15af3fcf98bc316ec1be6e730acbc72884d8ea8f7c9c57b2ff54119"
+  },
+  "target_id": "proposition"
+}

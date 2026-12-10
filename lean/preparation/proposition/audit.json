@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton matrix K_1 is symmetric. The empty dimension zero lies outside the registered domain.",
+      "clause": "positive-dimensions-and-symmetry",
+      "conclusion": "The first conjunct asserts symmetry of K_n for every positive size, including sizes congruent to one modulo three.",
+      "definitions": "The support inequality depends on the sum of the two indices, and IsSymm expresses equality with the transpose.",
+      "dependencies": "The local kite definition and Mathlib Matrix.IsSymm suffice to state the symmetry obligation.",
+      "hypotheses": "The implication requires 1 ≤ n, with coefficients in ZMod 2 supplied by the kite definition.",
+      "nonvacuity": "The size one satisfies 1 ≤ n and gives a singleton matrix index for the symmetry assertion.",
+      "quantifiers": "The universal quantifier on integers at least one corresponds bijectively to natural numbers at least one and scopes all five conjuncts.",
+      "scope_and_credit": "The first remark after Theorem 5 requires symmetric blocks. Issue #20969 makes symmetry explicit for the chosen kite block at every positive size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support includes equality at i + j = n + 1. At size one the single entry lies on that boundary.",
+      "clause": "binary-kite-entries",
+      "conclusion": "The entry function returns one when the summed indices meet the weak inequality and returns zero at every complementary position.",
+      "definitions": "Replacing the paper indices by i.val + 1 and j.val + 1 gives precisely i.val + j.val + 2 ≤ n + 1.",
+      "dependencies": "The condition uses natural-number addition and order, while the resulting entries are zero or one in Mathlib ZMod 2.",
+      "hypotheses": "The indices become integers from one to n via this shift, while ZMod 2 represents the binary coefficient field.",
+      "nonvacuity": "At size two the pair (1, 2) lies on the support boundary while (2, 2) lies outside it, so both entry branches occur.",
+      "quantifiers": "Each Fin n argument ranges over all row or column indices of the corresponding n by n matrix.",
+      "scope_and_credit": "The paper’s first remark specifies equal kite support for A and B. The archive calls the common binary block K_n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the diagonal blocks both equal the singleton identity, so N_1 is the ordinary two by two identity.",
+      "clause": "identity-and-diagonal-form",
+      "conclusion": "The definition gives N_n = diag(K_n,K_n). The numeral 1 subtracted in the kite square clause denotes I_n.",
+      "definitions": "Matrix.fromBlocks places two copies of the local kite on the diagonal and gives zero to both off-diagonal blocks.",
+      "dependencies": "Mathlib Matrix.fromBlocks supplies the block assembly and the square-matrix One instance supplies I_n.",
+      "hypotheses": "All four blocks have the dimensions of K_n and coefficients in ZMod 2, and I_n is the identity of that same block size.",
+      "nonvacuity": "Every permitted size has a nonempty block index, and size one gives a block matrix with both diagonal entries equal to one.",
+      "quantifiers": "At every positive n the two Fin n summands cover all 2n block coordinates, with n indices in each block.",
+      "scope_and_credit": "The first remark in §VI.B puts A and B on the diagonal of N. The archive specializes to A = B = K_n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the diagonal entries of J_1 are zero and the two off-diagonal entries both equal one.",
+      "clause": "symplectic-block",
+      "conclusion": "Matrix.J on the binary block index type represents precisely the displayed J_n used in the sum N_n + J_n.",
+      "definitions": "The paper has upper-right I_n and lower-left −I_n. Mathlib uses the opposite signs, which agree with the paper over ZMod 2.",
+      "dependencies": "Mathlib supplies Matrix.J, and equality of each sign with its opposite follows from the binary coefficient field.",
+      "hypotheses": "Characteristic two identifies −I_n with I_n and both off-diagonal blocks have dimension n by n.",
+      "nonvacuity": "At n = 1 adding J_1 changes the two-dimensional identity into the all-ones matrix, so the shift is substantive.",
+      "quantifiers": "For every positive n, the two Fin n summands index the same block rows and columns as the diagonal form.",
+      "scope_and_credit": "The displayed convention is the paper’s Eq. (5). The binary block matrices in §VI.B use that convention after sign reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one by one matrix the zero matrix has a nonzero vector in its kernel, while the identity has trivial kernel.",
+      "clause": "right-kernel-predicate",
+      "conclusion": "SeparatingRight expresses the same trivial right kernel property for each of the four matrices appearing in the target.",
+      "definitions": "For finite square matrices, Matrix.SeparatingRight is equivalent to M.mulVec x = 0 implying x = 0 for every x.",
+      "dependencies": "The archive cites Matrix.separatingRight_iff_forall_mulVec_eq_zero and the fixed proof uses the equivalent determinant test.",
+      "hypotheses": "The vector and matrix coefficients are in ZMod 2 and both vector zeroes are the corresponding additive identity.",
+      "nonvacuity": "The predicate distinguishes singular and nonsingular matrices on the smallest allowed vector spaces, which have nonzero vectors.",
+      "quantifiers": "The kernel implication quantifies over every column vector of the appropriate n or 2n dimension.",
+      "scope_and_credit": "Eq. (21) yields the trivial-kernel test in the paper. The triviality of the left and right kernels agrees for these finite square matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both K_1 and N_1 are identities, so their right kernels are trivial even in the excluded class of the shifted tests.",
+      "clause": "unshifted-right-kernels",
+      "conclusion": "The two Lean conjuncts separately assert trivial right kernel for K_n and N_n at every admissible size.",
+      "definitions": "The first predicate concerns the local kite on Fin n and the second concerns its doubled block form on Fin n ⊕ Fin n.",
+      "dependencies": "Both predicates use Mathlib SeparatingRight, and the fixed declaration supplies the two kernel conjuncts in the same order.",
+      "hypotheses": "Positivity and the binary coefficient field apply to both matrices throughout the unshifted kernel clauses.",
+      "nonvacuity": "The admissible value n = 1 witnesses that these unconditional conclusions apply also in residue class one.",
+      "quantifiers": "The two unshifted right-kernel conclusions are both quantified over every positive natural number n.",
+      "scope_and_credit": "The paper’s construction requires nonsingular blocks. Issue #20969 states both unshifted kernel conclusions for the kite family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the kite square is the identity, so the shift is zero over the binary field and its kernel is nontrivial.",
+      "clause": "kite-square-residue",
+      "conclusion": "K_n² − I_n has trivial right kernel exactly in residue classes zero and two, with a nontrivial right kernel in class one.",
+      "definitions": "Matrix multiplication of kite n with itself gives K_n squared. Subtracting the square-matrix identity gives K_n² − I_n.",
+      "dependencies": "The target uses matrix multiplication, subtraction, Mathlib SeparatingRight and the natural-number remainder predicate.",
+      "hypotheses": "The coefficient field is binary and the natural remainder n % 3 takes the values zero, one and two.",
+      "nonvacuity": "The included sizes n = 1 and n = 2 realize different outcomes of the modular test, so the equivalence has both cases.",
+      "quantifiers": "At each positive n there is a separate equivalence between the square-shifted kernel condition and the residue test.",
+      "scope_and_credit": "The first remark after Theorem 5 specializes AB − I to the equal kite blocks. The archive includes the necessary condition that excludes residue one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the all-ones two-by-two shifted matrix has the nonzero column with both entries one in its kernel.",
+      "clause": "shifted-block-residue",
+      "conclusion": "The right kernel is trivial in residue classes zero and two. Necessity of n % 3 ≠ 1 excludes residue class one.",
+      "definitions": "The operator is the sum of the doubled kite form and the symplectic matrix on the common index type Fin n ⊕ Fin n.",
+      "dependencies": "The assertion combines the local diagonal form, Mathlib Matrix.J and SeparatingRight with the natural remainder test.",
+      "hypotheses": "Both summands are square matrices of size 2n over the binary field with positivity imposed by the universal implication.",
+      "nonvacuity": "The included dimensions n = 1 and n = 2 have different residues and realize both outcomes of the exact shifted kernel test.",
+      "quantifiers": "Every positive n has its own equivalence for the shifted block form, using the same modular predicate as for the kite square.",
+      "scope_and_credit": "The paper proves the general kernel criterion and reports numerical kite evidence. Issue #20969 states the full biconditional for the fixed family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f1b8813295c3fc94798652f6a6315bed51929d44641da48238d0d287af5faba",
+  "repository": "lean4human/L4H-20261210-015254-9637-GrossGoedickeBinaryKite",
+  "reviewer_operation": "site-review-uz8BYylFDoUM9MiokQyAkhgQuL52Se17KP6wHX5RblY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchored rows cover the positive-size quantifier, symmetry, binary kite entries, identity and block definitions, symplectic signs, right-kernel meaning, both unshifted kernels and each residue equivalence. The first remark after Theorem 5 supplies the numerical observation and issue #20969 supplies the converse. The complete frozen matrix proposition agrees with the fixed upstream claim.",
+  "source_digest": "601822e9345bf1a4a71c18f01a09ec242ff40e041212ab8530900cec689e800e",
+  "target_id": "proposition"
+}
